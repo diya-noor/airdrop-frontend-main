@@ -1,0 +1,170 @@
+interface AppUserMetrics {
+  totalEarned: number;
+  disbursed: number;
+  pending: number;
+  requested: number;
+  count: number;
+}
+
+interface ProjectReferralMetricsProps {
+  appUserMetrics: AppUserMetrics;
+  referralStats?: {
+    totalProjectSignups: number;
+    subscribedProjects: number;
+    rewardPerProject: number;
+  };
+  totalReferralVisits?: number;
+  isLoading?: boolean;
+}
+
+export function ProjectReferralMetrics({
+  appUserMetrics,
+  referralStats,
+  totalReferralVisits = 0,
+
+  isLoading,
+}: ProjectReferralMetricsProps) {
+  if (isLoading) {
+    return (
+      <div className="space-y-4">
+        {/* Loading skeleton */}
+        <div className="grid grid-cols-2 gap-3">
+          <div className="p-4 bg-gray-900/30 rounded-lg animate-pulse">
+            <div className="h-3 bg-gray-700 rounded mb-2"></div>
+            <div className="h-6 bg-gray-700 rounded"></div>
+          </div>
+          <div className="p-4 bg-gray-900/30 rounded-lg animate-pulse">
+            <div className="h-3 bg-gray-700 rounded mb-2"></div>
+            <div className="h-6 bg-gray-700 rounded"></div>
+          </div>
+        </div>
+        <div className="p-4 bg-gray-900/50 rounded-xl border border-white/5 animate-pulse">
+          <div className="h-4 bg-gray-700 rounded mb-2"></div>
+          <div className="h-3 bg-gray-700 rounded"></div>
+        </div>
+        {/* Three card grid skeleton */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="p-4 bg-gray-900/30 rounded-lg text-center animate-pulse">
+            <div className="h-3 bg-gray-700 rounded mb-2"></div>
+            <div className="h-5 bg-gray-700 rounded mb-2"></div>
+            <div className="h-3 bg-gray-700 rounded w-16 mx-auto"></div>
+          </div>
+          <div className="p-4 bg-gray-900/30 rounded-lg text-center animate-pulse">
+            <div className="h-3 bg-gray-700 rounded mb-2"></div>
+            <div className="h-5 bg-gray-700 rounded mb-2"></div>
+            <div className="h-3 bg-gray-700 rounded w-16 mx-auto"></div>
+          </div>
+          <div className="p-4 bg-custom-purple/20 rounded-lg text-center border border-custom-purple/30 animate-pulse">
+            <div className="h-3 bg-gray-700 rounded mb-2"></div>
+            <div className="h-5 bg-gray-700 rounded mb-2"></div>
+            <div className="h-3 bg-gray-700 rounded w-16 mx-auto"></div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-4">
+      {/* Top metrics grid */}
+      <div className="grid grid-cols-2 gap-3">
+        <div className="p-4 bg-gray-900/30 rounded-lg">
+          <p className="text-sm text-gray-400 mb-2">Total Referrals</p>
+          <p className="text-xl sm:text-2xl font-semibold">
+            {totalReferralVisits || 0}
+          </p>
+        </div>
+        <div className="p-4 bg-gray-900/30 rounded-lg">
+          <p className="text-sm text-gray-400 mb-2">Subscribed Projects</p>
+          <p className="text-xl sm:text-2xl font-semibold">
+            {referralStats?.subscribedProjects || 0}
+          </p>
+        </div>
+      </div>
+
+      {/* Referral breakdown */}
+      <div className="p-4 bg-gray-900/50 rounded-xl border border-white/5">
+        <h5 className="text-base font-medium mb-3">Referral Breakdown</h5>
+        <div className="space-y-3">
+          <div className="flex justify-between items-center min-w-0">
+            <span className="text-sm text-gray-400 truncate ">
+              Total Referrals
+            </span>
+            <span className="text-base font-semibold text-white shrink-0">
+              {totalReferralVisits}
+            </span>
+          </div>
+
+          <div className="flex justify-between items-center min-w-0">
+            <span className="text-sm text-gray-400 truncate ">
+              Signed Up Projects
+            </span>
+            <span className="text-base font-semibold text-gray-300 shrink-0">
+              {(referralStats?.totalProjectSignups || 0).toLocaleString()}
+            </span>
+          </div>
+
+          <div className="flex justify-between items-center min-w-0">
+            <span className="text-sm text-gray-400 truncate ">
+              Projects Subscribed to GetCULTD
+            </span>
+            <span className="text-base font-semibold text-green-400 shrink-0">
+              {referralStats?.subscribedProjects || 0}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Rewards grid - responsive layout */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="p-4 bg-gray-900/30 rounded-lg text-center min-w-0">
+          <p className="text-sm text-gray-400 mb-2">Total Earned</p>
+          <p className="text-lg font-semibold break-words">
+            {appUserMetrics.totalEarned > 0
+              ? `${(appUserMetrics.totalEarned / 1000).toFixed(0)}K`
+              : "0"}
+          </p>
+          <p className="text-sm text-gray-500">$CULTD</p>
+        </div>
+        <div className="p-4 bg-gray-900/30 rounded-lg text-center min-w-0">
+          <p className="text-sm text-gray-400 mb-2">Disbursed</p>
+          <p className="text-lg font-semibold break-words">
+            {appUserMetrics.disbursed > 0
+              ? `${(appUserMetrics.disbursed / 1000).toFixed(0)}K`
+              : "0"}
+          </p>
+          <p className="text-sm text-gray-500">$CULTD</p>
+        </div>
+        <div className="p-4 bg-custom-purple/20 rounded-lg text-center border border-custom-purple/30 min-w-0">
+          <p className="text-sm text-gray-400 mb-2">Available</p>
+          <p className="text-lg font-semibold text-custom-purple break-words">
+            {appUserMetrics.pending > 0
+              ? `${(appUserMetrics.pending / 1000).toFixed(0)}K`
+              : "0"}
+          </p>
+          <p className="text-sm text-custom-purple/70">$CULTD</p>
+        </div>
+      </div>
+
+      <div className="p-4 bg-gray-900/50 rounded-xl border border-white/5">
+        <div className="flex justify-between items-center mb-3 min-w-0">
+          <span className="text-sm text-gray-400 truncate ">
+            Reward Amount per Project
+          </span>
+          <span className="text-xl font-semibold text-custom-purple shrink-0">
+            {referralStats?.rewardPerProject
+              ? `${(referralStats.rewardPerProject / 1000).toFixed(0)}K`
+              : "250K"}
+          </span>
+        </div>
+        <p className="text-sm text-gray-500">
+          Each qualified project earns{" "}
+          {referralStats?.rewardPerProject
+            ? `${(referralStats.rewardPerProject / 1000).toFixed(0)}K`
+            : "250K"}{" "}
+          $CULTD
+        </p>
+      </div>
+    </div>
+  );
+}
